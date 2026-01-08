@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistemi i Menaxhimit të Notave</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- =====================================================
+  LOGIN
+===================================================== -->
+<section id="login">
+  <h1>🔐 Hyrje në sistem</h1>
+
+  <form id="loginForm">
+    <label>Username</label><br>
+    <input id="loginUsername" type="text" placeholder="admin ose klevis.jata"><br><br>
+
+    <label>Password</label><br>
+    <input id="loginPassword" type="password" placeholder="********"><br><br>
+
+    <button type="submit">Hyr</button>
+  </form>
+</section>
+
+<!-- =====================================================
+  ADMIN PANEL
+===================================================== -->
+<section id="admin-panel" style="display:none;">
+  <header>
+    <h1>🛠 Paneli i Administratorit</h1>
+    <p>Menaxho përdoruesit dhe aksesin</p>
+    <button id="adminLogoutBtn" type="button">Dil nga sistemi</button>
+  </header>
+
+  <hr>
+
+  <section>
+    <h2>➕ Krijo përdorues të ri</h2>
+
+    <form id="adminCreateUserForm">
+      <label>Emri i plotë</label><br>
+      <input id="newFullName" type="text" placeholder="Klevis Jata"><br><br>
+
+      <label>Username (Auto)</label><br>
+      <input id="newUsernameAuto" type="text" placeholder="klevis.jata" readonly><br><br>
+
+      <label>Password</label><br>
+      <input id="newUserPassword" type="password" placeholder="1234"><br><br>
+
+      <label>Roli</label><br>
+      <select id="newUserRole">
+        <option value="teacher">Mësues</option>
+        <option value="admin">Administrator</option>
+      </select><br><br>
+
+      <button type="submit">Krijo përdorues</button>
+    </form>
+  </section>
+
+  <hr>
+
+  <section>
+    <h2>👥 Lista e përdoruesve</h2>
+
+    <table border="1" cellpadding="6" width="100%">
+      <thead>
+        <tr>
+          <th>Emri</th>
+          <th>Username</th>
+          <th>Roli</th>
+        </tr>
+      </thead>
+      <tbody id="usersTableBody">
+        <tr><td colspan="3">Nuk ka përdorues ende.</td></tr>
+      </tbody>
+    </table>
+  </section>
+</section>
+
+<!-- =====================================================
+  PANELI I MËSUESIT (FAQJA E PUNËS)
+===================================================== -->
+<section id="teacher-app" style="display:none;">
+
+  <header>
+    <h1>📚 Paneli i Mësuesit</h1>
+    <p id="teacherGreeting">Mirëdita, <strong>Klevis Jata</strong></p>
+    <button id="teacherLogoutBtn" type="button">Dil nga sistemi</button>
+  </header>
+
+  <hr>
+
+  <section>
+    <h2>🏫 Menaxhimi i Klasave</h2>
+
+    <label>Emri i klasës</label><br>
+    <input id="className" type="text" placeholder="p.sh. 10A"><br><br>
+
+    <button id="btnAddClass" type="button">Shto klasë</button>
+
+    <ul id="classList"></ul>
+  </section>
+
+  <hr>
+
+  <section>
+    <h2>👨‍🎓 Menaxhimi i Nxënësve</h2>
+
+    <label>Zgjidh klasën</label><br>
+    <select id="classSelectStudent"></select><br><br>
+
+    <label>Emri i nxënësit</label><br>
+    <input id="studentName" type="text" placeholder="Emër Mbiemër"><br><br>
+
+    <button id="btnAddStudent" type="button">Shto nxënës</button>
+
+    <ul id="studentList"></ul>
+  </section>
+
+  <hr>
+
+  <section>
+    <h2>🧾 Menaxhimi i Notave</h2>
+
+    <label>Zgjidh klasën</label><br>
+    <select id="classSelectGrade"></select><br><br>
+
+    <label>Zgjidh nxënësin</label><br>
+    <select id="studentSelectGrade"></select><br><br>
+
+    <label>Nota</label><br>
+    <input id="gradeValue" type="number" min="4" max="10" placeholder="8"><br><br>
+
+    <button id="btnAddGrade" type="button">Shto notë</button>
+
+    <table border="1" cellpadding="6">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Nota</th>
+        </tr>
+      </thead>
+      <tbody id="gradesBody">
+        <tr><td colspan="2">Zgjidh një nxënës për të parë notat.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <hr>
+
+  <section>
+    <h2>📊 Statistika</h2>
+    <ul id="statsList">
+      <li>Mesatarja: -</li>
+      <li>Moda: -</li>
+      <li>Numri i notave: 0</li>
+    </ul>
+    <p>(Grafikët shtohen më vonë me JavaScript)</p>
+  </section>
+
+</section>
+
+<footer>
+  <p>© 2026 – Punuar nga <strong>Mine Xhediku</strong></p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
